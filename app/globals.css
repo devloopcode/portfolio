@@ -32,18 +32,20 @@ body {
   font-family: var(--font-sans);
 }
 
-a {
-  color: var(--color-fg);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-a:hover {
-  color: var(--color-accent);
-}
-a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+@layer base {
+  a {
+    color: var(--color-fg);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  a:hover {
+    color: var(--color-accent);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 @layer components {
@@ -92,8 +94,142 @@ a:focus-visible {
   }
 }
 
+html {
+  scroll-padding-top: 96px;
+}
+
+/* ── Hero: neural net backdrop ───────────────────────────────── */
+.hero-net {
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 75%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 75%, transparent);
+  animation: fade-in 1.6s ease-out 0.3s both;
+}
+@media (min-width: 768px) {
+  .hero-net {
+    opacity: 0.9;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+  }
+}
+
+/* ── Hero entrance ───────────────────────────────────────────── */
+.hero-in > * {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+}
+
+/* Pulsing availability dot */
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ── Scroll reveal (only once JS has armed it) ───────────────── */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hover states ────────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.card {
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: #2f4a44;
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px rgba(124, 245, 195, 0.35);
+  }
+}
+
+/* Slow glow drifting across the contact card */
+.contact-card::before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  right: -160px;
+  top: -200px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(124, 245, 195, 0.12), transparent 65%);
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.contact-card > * {
+  position: relative;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(-220px, 160px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
