@@ -14,7 +14,33 @@ export const STATS = [
   { value: "Casablanca", label: "Morocco · international teams" },
 ];
 
-export const PROJECTS = [
+export type Project = {
+  tag: string;
+  where: string;
+  title: string;
+  desc: string;
+  result: string;
+  stack: string;
+  link?: string;
+  /** Featured projects span the full grid width and show key metrics. */
+  metrics?: { value: string; label: string }[];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    tag: "ML · Classification",
+    where: "Personal project",
+    title: "Telco customer churn prediction",
+    desc: "End-to-end, leakage-checked scikit-learn pipeline on 7,043 telecom customers. Compared four models with stratified 5-fold CV tuned on PR-AUC, kept the simpler logistic regression, and picked the decision threshold on out-of-fold training predictions — the test set was evaluated once. Ships with pytest leakage tests and a Streamlit demo.",
+    result: "→ Catches 74% of churners (275 of 372) on a held-out test set",
+    stack: "Python · scikit-learn · pandas · pytest · Streamlit",
+    link: "https://github.com/devloopcode/telco_customer_churn_prediction",
+    metrics: [
+      { value: "0.635", label: "PR-AUC (baseline 0.265)" },
+      { value: "0.739", label: "Recall" },
+      { value: "0.840", label: "ROC-AUC" },
+    ],
+  },
   {
     tag: "Microservices · gRPC",
     where: "TickTickTrader",

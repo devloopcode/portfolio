@@ -112,18 +112,52 @@ export default function Home() {
                 key={p.title}
                 data-reveal
                 style={delay(i % 2)}
-                className="card flex flex-col gap-4 rounded-2xl border border-line bg-card p-5 sm:gap-[18px] sm:p-8"
+                className={`card flex flex-col gap-4 rounded-2xl border border-line bg-card p-5 sm:gap-[18px] sm:p-8 ${
+                  p.metrics ? "md:col-span-2 md:grid md:grid-cols-[1.4fr_1fr] md:gap-x-10" : ""
+                }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-                  <span className="rounded-md border border-line-2 px-2.5 py-1.5 text-accent">{p.tag}</span>
-                  <span className="text-dim">{p.where}</span>
+                <div className="flex flex-col gap-4 sm:gap-[18px]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                    <span className="rounded-md border border-line-2 px-2.5 py-1.5 text-accent">{p.tag}</span>
+                    <span className="text-dim">{p.where}</span>
+                  </div>
+                  <h3 className="m-0 font-display text-[22px] font-semibold tracking-[-0.01em] sm:text-[26px]">
+                    {p.link ? (
+                      <a href={p.link} target="_blank" rel="noreferrer">
+                        {p.title}
+                      </a>
+                    ) : (
+                      p.title
+                    )}
+                  </h3>
+                  <p className="m-0 text-[15px] leading-relaxed text-muted sm:text-base">{p.desc}</p>
+                  {!p.metrics && (
+                    <div className="rounded-[10px] bg-bg px-4 py-3.5 font-mono text-[13px] sm:text-sm">{p.result}</div>
+                  )}
                 </div>
-                <h3 className="m-0 font-display text-[22px] font-semibold tracking-[-0.01em] sm:text-[26px]">
-                  {p.title}
-                </h3>
-                <p className="m-0 text-[15px] leading-relaxed text-muted sm:text-base">{p.desc}</p>
-                <div className="rounded-[10px] bg-bg px-4 py-3.5 font-mono text-[13px] sm:text-sm">{p.result}</div>
-                <div className="mt-auto font-mono text-xs text-dim sm:text-[13px]">{p.stack}</div>
+                <div className={`mt-auto flex flex-col gap-4 sm:gap-[18px] ${p.metrics ? "md:mt-0 md:justify-end" : ""}`}>
+                  {p.metrics && (
+                    <>
+                      <dl className="m-0 grid grid-cols-3 gap-2 sm:gap-3">
+                        {p.metrics.map((m) => (
+                          <div key={m.label} className="flex min-w-0 flex-col-reverse justify-end gap-1 rounded-[10px] bg-bg px-3 py-3 sm:px-4 sm:py-4">
+                            <dt className="text-xs leading-snug text-muted">{m.label}</dt>
+                            <dd className="m-0 font-display text-xl font-semibold text-accent sm:text-[28px]">{m.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <div className="rounded-[10px] bg-bg px-4 py-3.5 font-mono text-[13px] sm:text-sm">{p.result}</div>
+                    </>
+                  )}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="font-mono text-xs text-dim sm:text-[13px]">{p.stack}</div>
+                    {p.link && (
+                      <a href={p.link} target="_blank" rel="noreferrer" className="text-sm text-muted">
+                        View on GitHub →
+                      </a>
+                    )}
+                  </div>
+                </div>
               </article>
             ))}
           </div>
