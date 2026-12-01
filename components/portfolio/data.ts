@@ -1,0 +1,108 @@
+export const LINKS = {
+  email: "medidbenouakrim@gmail.com",
+  phone: "+212 624 526 192",
+  phoneHref: "tel:+212624526192",
+  github: "https://github.com/devloopcode",
+  linkedin: "https://www.linkedin.com/in/mohamed-idbenouakrim-37528219a/",
+  resume: "/pdf/IDBENOUAKRIM_Mohamed.pdf",
+};
+
+export const STATS = [
+  { value: "4+ yrs", label: "Full stack engineering" },
+  { value: "4", label: "Engineering teams shipped with" },
+  { value: "M.Sc.", label: "Data Science · ENSAM, 2027" },
+  { value: "Casablanca", label: "Morocco · international teams" },
+];
+
+export const PROJECTS = [
+  {
+    tag: "Microservices · gRPC",
+    where: "TickTickTrader",
+    title: "Streaming microservices with gRPC",
+    desc: "Replaced REST calls between microservices with gRPC services, using bidirectional streaming for high-throughput data flows.",
+    result: "→ Better scalability and faster response times",
+    stack: "gRPC · Python · Node.js · Microservices",
+  },
+  {
+    tag: "Backend · Python",
+    where: "TickTickTrader",
+    title: "High-performance FastAPI services",
+    desc: "Designed and built backend services in FastAPI with Pydantic data validation and automatic OpenAPI docs, plus RESTful APIs in NestJS and Express.",
+    result: "→ Typed, validated, self-documenting APIs",
+    stack: "FastAPI · Pydantic · NestJS · MongoDB · MySQL",
+  },
+  {
+    tag: "Frontend · Quality",
+    where: "Cora Tech",
+    title: "React app refactor & test suite",
+    desc: "Refactored an existing React codebase for scalability, performance and security; added unit and end-to-end tests, fixed bugs and owned deployment.",
+    result: "→ A safer, faster codebase shipped with confidence",
+    stack: "React · TypeScript · Unit & E2E tests · CI/CD",
+  },
+  {
+    tag: "Product · Freelance",
+    where: "Freelance",
+    title: "Music streaming web app",
+    desc: "Built a persistent audio player across every page, infinite scroll, a new-album form, and copy-link and social sharing for tracks.",
+    result: "→ New features proposed and shipped end-to-end",
+    stack: "React · Next.js · REST APIs",
+  },
+];
+
+export const JOBS = [
+  {
+    dates: "06/2025 — 06/2026",
+    role: "Full Stack Engineer",
+    company: "Cora Tech",
+    desc: "Refactored the React codebase for scalability, performance and security. Set up unit and end-to-end tests, fixed bugs and handled application deployment. Casablanca.",
+  },
+  {
+    dates: "05/2023 — 06/2025",
+    role: "Full Stack Engineer",
+    company: "TickTickTrader",
+    desc: "Built high-performance FastAPI services with Pydantic and OpenAPI; moved microservice traffic from REST to gRPC with bidirectional streaming; designed and optimised MongoDB and MySQL schemas and queries; worked in cross-functional, international teams.",
+  },
+  {
+    dates: "10/2022 — 04/2023",
+    role: "Full Stack Engineer",
+    company: "Freelance",
+    desc: "Developed and maintained the UI of a music app: persistent player, infinite scroll, album creation form, URL copy and social sharing.",
+  },
+  {
+    dates: "10/2021 — 09/2022",
+    role: "Full Stack Engineer",
+    company: "DevoTech",
+    desc: "Built interfaces with React/Next.js and managed the software workflow; deployed on AWS, added unit and end-to-end tests, refactored for performance and security. Agadir.",
+  },
+];
+
+export const EDUCATION = [
+  {
+    dates: "10/2025 — 07/2027",
+    title: "Master's, Information Systems & Data Science",
+    school: "ENSAM Casablanca",
+    desc: "Supervised and unsupervised learning, clustering, NLP, plus IS and BI project management.",
+  },
+  {
+    dates: "09/2019 — 07/2021",
+    title: "DTS, Software Development",
+    school: "OFPPT Agadir",
+    desc: "Technician diploma in software development.",
+  },
+  {
+    dates: "2012 — 2015",
+    title: "Licence in Chemistry",
+    school: "Ibn Zohr University, Agadir",
+    desc: "Bachelor-level degree in chemistry.",
+  },
+];
+
+export const STACK = [
+  { group: "Data & ML", items: ["PyTorch", "scikit-learn", "pandas", "NLP", "Clustering"] },
+  { group: "Python", items: ["FastAPI", "Pydantic", "gRPC", "OpenAPI"] },
+  { group: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB"] },
+  {
+    group: "Web & cloud",
+    items: ["TypeScript", "React · Next.js", "Node.js · NestJS", "Angular", "Spring Boot", "Go", "AWS"],
+  },
+];

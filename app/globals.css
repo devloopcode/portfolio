@@ -1,520 +1,99 @@
 @import "tailwindcss";
 
-/* ── Design tokens ─────────────────────────────────────────── */
-:root {
-  --background:    #ffffff;
-  --foreground:    #171717;
-  --muted:         #71717a;
-  --border:        rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.15);
-
-  /* Elevated surface fills (used for photo placeholder stripe) */
-  --bg-elev:   #f4f4f5;
-  --bg-elev-2: #e4e4e7;
-
-  /* Semantic aliases */
-  --bg:      var(--background);
-  --fg:      var(--foreground);
-  --fg-mute: #a1a1aa;
-  --fg-dim:  #52525b;
-  --accent:      oklch(0.82 0.16 80);
-  --accent-soft: oklch(0.82 0.16 80 / 0.12);
-
-  /* Typography */
-  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
-  --font-serif:   Georgia, "Times New Roman", ui-serif, serif;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans:        var(--font-geist-sans);
-  --font-mono:        var(--font-geist-mono);
+  --color-bg: #0b0f14;
+  --color-bg-2: #0e141b;
+  --color-card: #11171f;
+  --color-line: #1c242e;
+  --color-line-2: #22303b;
+  --color-fg: #e6edf3;
+  --color-muted: #9aa7b4;
+  --color-dim: #8693a0;
+  --color-faint: #5b6773;
+  --color-chip: #151d26;
+  --color-chip-fg: #c5d0da;
+  --color-accent: #7cf5c3;
 
-  /* Expose scroll-pulse animation to Tailwind */
-  --animate-scroll-pulse: scrollPulse 2s ease-in-out infinite;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* ── Theme via data-theme on <body> ────────────────────────── */
-body[data-theme="light"],
-:root {
-  --background:    #ffffff;
-  --foreground:    #171717;
-  --muted:         #71717a;
-  --border:        rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.15);
-  --bg-elev:       #f4f4f5;
-  --bg-elev-2:     #e4e4e7;
-  --bg:            #ffffff;
-  --fg:            #171717;
-  --fg-mute:       #a1a1aa;
-  --fg-dim:        #52525b;
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg);
+  color-scheme: dark;
 }
 
-body[data-theme="dark"] {
-  --background:    #06050e;
-  --foreground:    #f4f3ff;
-  --muted:         #71717a;
-  --border:        rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.13);
-  --bg-elev:       rgba(255, 255, 255, 0.06);
-  --bg-elev-2:     rgba(255, 255, 255, 0.10);
-  --bg:            #06050e;
-  --fg:            #f4f3ff;
-  --fg-mute:       #6b6a7a;
-  --fg-dim:        #a09fb8;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background:    #06050e;
-    --foreground:    #f4f3ff;
-    --border:        rgba(255, 255, 255, 0.07);
-    --border-strong: rgba(255, 255, 255, 0.13);
-    --bg-elev:       rgba(255, 255, 255, 0.06);
-    --bg-elev-2:     rgba(255, 255, 255, 0.10);
-    --bg:            #06050e;
-    --fg:            #f4f3ff;
-    --fg-mute:       #6b6a7a;
-    --fg-dim:        #a09fb8;
-  }
-}
-
-/* ── iOS 26 Liquid Glass utilities ─────────────────────────── */
-.glass {
-  backdrop-filter: blur(48px) saturate(1.8);
-  -webkit-backdrop-filter: blur(48px) saturate(1.8);
-  background: linear-gradient(150deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.05) 100%);
-  border: 1px solid rgba(255,255,255,0.13);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,0.22),
-    inset 0 -1px 0 rgba(255,255,255,0.04),
-    0 24px 64px rgba(0,0,0,0.38),
-    0 8px 20px rgba(0,0,0,0.22);
-}
-
-body[data-theme="light"] .glass {
-  background: rgba(255,255,255,0.72);
-  border-color: rgba(0,0,0,0.08);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
-}
-
-.glass-input {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: inherit;
-}
-
-.glass-input::placeholder {
-  color: rgba(255,255,255,0.35);
-}
-
-.glass-input:focus {
-  background: rgba(255,255,255,0.10);
-  border-color: rgba(255,255,255,0.25);
-  outline: none;
-}
-
-body[data-theme="light"] .glass-input {
-  background: rgba(255,255,255,0.6);
-  border-color: rgba(0,0,0,0.10);
-}
-
-body[data-theme="light"] .glass-input::placeholder {
-  color: rgba(0,0,0,0.35);
-}
-
-body[data-theme="light"] .glass-input:focus {
-  background: rgba(255,255,255,0.85);
-  border-color: var(--accent);
-}
-
-/* ── Base ──────────────────────────────────────────────────── */
 body {
-  background:  var(--background);
-  color:       var(--foreground);
-  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
-  transition:  background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
 }
 
-/* ── Scroll-reveal ─────────────────────────────────────────── */
-.reveal {
-  opacity:   0;
-  transform: translateX(-48px);
-  transition: opacity 1.5s ease,
-              transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+a {
+  color: var(--color-fg);
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
-
-.reveal.is-visible {
-  opacity:   1;
-  transform: translateX(0);
+a:hover {
+  color: var(--color-accent);
 }
-
-/* Stagger siblings inside a revealed container */
-.reveal.is-visible > *:nth-child(1)  { transition-delay:   0ms; }
-.reveal.is-visible > *:nth-child(2)  { transition-delay: 140ms; }
-.reveal.is-visible > *:nth-child(3)  { transition-delay: 280ms; }
-.reveal.is-visible > *:nth-child(4)  { transition-delay: 420ms; }
-.reveal.is-visible > *:nth-child(5)  { transition-delay: 560ms; }
-.reveal.is-visible > *:nth-child(6)  { transition-delay: 700ms; }
-.reveal.is-visible > *:nth-child(7)  { transition-delay: 840ms; }
-.reveal.is-visible > *:nth-child(8)  { transition-delay: 980ms; }
-.reveal.is-visible > *:nth-child(9)  { transition-delay:1120ms; }
-.reveal.is-visible > *:nth-child(10) { transition-delay:1260ms; }
-
-/* ── Stagger groups — JS-driven ────────────────────────────── */
-/* [data-stagger] containers are observed by AppShell.          */
-/* When the container enters the viewport, JS adds .is-visible  */
-/* to each direct child with an incrementing transitionDelay.   */
-/* The attribute value controls the step in ms (default 75).    */
-[data-stagger] > * {
-  opacity:   0;
-  transform: translateX(-40px);
-  transition: opacity 1.3s ease,
-              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-stagger] > *.is-visible {
-  opacity:   1;
-  transform: translateX(0);
-}
-
-/* ── Animations ────────────────────────────────────────────── */
-@keyframes loadFadeUp {
-  from { opacity: 0; transform: translateX(-28px); }
-  to   { opacity: 1; transform: translateX(0);     }
-}
-
-@keyframes loadFadeIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0);    }
-}
-
-@keyframes loadCharIn {
-  0%   { opacity: 0;    transform: translateX(-24px) scale(0.94); }
-  40%  { opacity: 0.4;  transform: translateX(-8px)  scale(0.97); }
-  100% { opacity: 1;    transform: translateX(0)     scale(1);    }
-}
-
-@keyframes loadCharBlurIn {
-  0%   { opacity: 0;   filter: blur(14px); transform: translateY(10px) scale(0.92); }
-  55%  { opacity: 0.7; filter: blur(3px);  transform: translateY(2px)  scale(0.99); }
-  100% { opacity: 1;   filter: blur(0);   transform: translateY(0)    scale(1);    }
-}
-
-@keyframes loadLine {
-  from { width: 0%;   }
-  to   { width: 100%; }
-}
-
-@keyframes ambientDrift1 {
-  0%, 100% { transform: translate(0,    0)    scale(1);    }
-  33%       { transform: translate(3%,   5%)   scale(1.06); }
-  66%       { transform: translate(-2%,  3%)   scale(0.96); }
-}
-
-@keyframes ambientDrift2 {
-  0%, 100% { transform: translate(0,    0)    scale(1);    }
-  40%       { transform: translate(-4%, -3%)  scale(1.08); }
-  70%       { transform: translate(2%,  -5%)  scale(0.94); }
-}
-
-@keyframes dotPulse {
-  0%, 80%, 100% { opacity: 0.3; }
-  40%            { opacity: 1;   }
-}
-
-@keyframes scrollPulse {
-  0%, 100% { opacity: 0.4; transform: scaleY(1);   }
-  50%       { opacity: 1;   transform: scaleY(1.3); }
-}
-
-/* ── Accent variants (data-accent on <body>) ───────────────── */
-/* Each swatch re-points --accent and --accent-soft so every    */
-/* component that reads those variables updates automatically.  */
-body[data-accent="amber"] {
-  --accent:      oklch(0.82 0.16 80);
-  --accent-soft: oklch(0.82 0.16 80  / 0.12);
-}
-body[data-accent="lime"] {
-  --accent:      oklch(0.86 0.18 130);
-  --accent-soft: oklch(0.86 0.18 130 / 0.12);
-}
-body[data-accent="cyan"] {
-  --accent:      oklch(0.82 0.13 210);
-  --accent-soft: oklch(0.82 0.13 210 / 0.12);
-}
-body[data-accent="violet"] {
-  --accent:      oklch(0.78 0.16 295);
-  --accent-soft: oklch(0.78 0.16 295 / 0.12);
-}
-body[data-accent="coral"] {
-  --accent:      oklch(0.78 0.17 25);
-  --accent-soft: oklch(0.78 0.17 25  / 0.12);
-}
-
-/* ── Heading-font variants (data-heading-font on <body>) ───── */
-body[data-heading-font="geist"] {
-  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
-}
-body[data-heading-font="serif"] {
-  --font-heading: Georgia, "Times New Roman", ui-serif, serif;
-}
-body[data-heading-font="inter"] {
-  --font-heading: ui-sans-serif, system-ui, -apple-system, sans-serif;
-}
-
-/* ── Custom cursor ─────────────────────────────────────────── */
-/* Dot: snaps instantly to the mouse */
-#cursorDot {
-  width:         6px;
-  height:        6px;
-  background:    var(--accent);
-  border-radius: 50%;
-}
-
-/* Ring: lerps behind with JS; transitions handle state morphing */
-#cursorRing {
-  width:         32px;
-  height:        32px;
-  border:        1.5px solid var(--fg-mute);
-  border-radius: 50%;
-  transition:
-    width         0.22s cubic-bezier(0.16, 1, 0.3, 1),
-    height        0.22s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color  0.22s ease,
-    border-radius 0.22s ease,
-    opacity       0.2s  ease;
-}
-
-/* Hover state — expands and adopts accent colour */
-#cursorRing.is-hover {
-  width:        48px;
-  height:       48px;
-  border-color: var(--accent);
-  opacity:      0.75;
-}
-
-/* Text-beam state — thin vertical bar like a native text cursor */
-#cursorRing.is-text {
-  width:         2px;
-  height:        22px;
-  border-radius: 2px;
-  border-color:  var(--fg);
-  opacity:       0.8;
-}
-
-/* Hide system cursor while custom one is active */
-body[data-cursor="true"],
-body[data-cursor="true"] * {
-  cursor: none !important;
-}
-
-/* Disable custom cursor when toggled off in Tweaks */
-body[data-cursor="false"] #cursorDot,
-body[data-cursor="false"] #cursorRing {
-  opacity: 0;
-}
-
-/* Hide cursor while loading screen is active */
-body[data-loading] #cursorDot,
-body[data-loading] #cursorRing {
-  opacity: 0 !important;
-}
-
-/* Touch / no-hover devices — never show the custom cursor */
-@media (hover: none) {
-  #cursorDot, #cursorRing { display: none; }
-}
-
-/* ── Focus visible — keyboard-only focus ring ──────────────── */
-:focus-visible {
-  outline:        2px solid var(--accent);
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius:  4px;
+  border-radius: 4px;
 }
 
-:focus:not(:focus-visible) {
-  outline: none;
+@layer components {
+  .section {
+    margin-inline: auto;
+    max-width: 1200px;
+    padding: 80px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  @media (min-width: 640px) {
+    .section {
+      padding: 120px 32px 40px;
+    }
+  }
+  .section-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .btn-primary,
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .btn-primary:hover {
+    color: var(--color-bg);
+    opacity: 0.9;
+  }
+  .btn-outline {
+    border: 1px solid #2a3440;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-accent);
+  }
 }
 
-/* ── Reduced motion — disable all transitions & animations ─── */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration:        0.01ms !important;
-    animation-iteration-count: 1      !important;
-    transition-duration:       0.01ms !important;
-    scroll-behavior:           auto   !important;
+  html {
+    scroll-behavior: auto;
   }
-
-  /* Make reveal elements immediately visible — JS also handles this */
-  .reveal {
-    opacity:    1;
-    transform:  translateX(0);
-    transition: none;
-  }
-
-  /* Stagger children are also immediately visible under reduced motion */
-  [data-stagger] > * {
-    opacity:    1 !important;
-    transform:  translateX(0) !important;
-    transition: none !important;
-  }
-}
-
-/* ── Scroll-to-top button ────────────────────────────────────── */
-.scroll-top-btn {
-  position:      fixed;
-  bottom:        5.5rem;
-  right:         1rem;
-  z-index:       50;
-  width:         44px;
-  height:        44px;
-  border-radius: 50%;
-  border:        1.5px solid var(--border-strong);
-  background:    var(--bg);
-  color:         var(--fg-dim);
-  display:       flex;
-  align-items:   center;
-  justify-content: center;
-  cursor:        pointer;
-  outline:       none;
-
-  /* hidden / entry state */
-  opacity:        0;
-  transform:      translateY(14px) scale(0.75);
-  pointer-events: none;
-
-  transition:
-    opacity      0.5s  cubic-bezier(0.34, 1.56, 0.64, 1),
-    transform    0.5s  cubic-bezier(0.34, 1.56, 0.64, 1),
-    background   0.22s ease,
-    border-color 0.22s ease,
-    color        0.22s ease,
-    box-shadow   0.22s ease;
-}
-
-.scroll-top-btn--visible {
-  opacity:        1;
-  transform:      translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.scroll-top-btn:hover {
-  background:   var(--accent);
-  border-color: var(--accent);
-  color:        var(--bg);
-  box-shadow:   0 0 0 5px var(--accent-soft), 0 6px 20px rgba(0, 0, 0, 0.12);
-}
-
-.scroll-top-btn:hover .scroll-top-icon {
-  animation: scrollTopArrowBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
-}
-
-.scroll-top-btn--click {
-  animation: scrollTopClick 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes scrollTopArrowBounce {
-  0%, 100% { transform: translateY(0);    }
-  50%       { transform: translateY(-4px); }
-}
-
-@keyframes scrollTopClick {
-  0%   { transform: scale(1);    }
-  35%  { transform: scale(0.82); }
-  70%  { transform: scale(1.1);  }
-  100% { transform: scale(1);    }
-}
-
-/* ── Project section ──────────────────────────────────────────── */
-@keyframes projectModalIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes projectModalPanelIn {
-  from { opacity: 0; transform: translateY(28px) scale(0.98); }
-  to   { opacity: 1; transform: translateY(0)    scale(1);    }
-}
-
-.project-modal-backdrop {
-  animation: projectModalIn 0.25s ease forwards;
-}
-
-.project-modal-panel {
-  animation: projectModalPanelIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.project-card {
-  transition:
-    box-shadow 0.4s ease,
-    border-color 0.35s ease;
-}
-
-.project-card:hover {
-  box-shadow:
-    0 0 0 1px var(--border-strong),
-    0 0 80px -12px var(--accent-soft),
-    0 24px 56px -20px rgba(0, 0, 0, 0.16);
-}
-
-.feature-item {
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.feature-item:hover {
-  background-color: var(--bg-elev);
-  border-color: var(--border-strong);
-}
-
-.highlight-card {
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.highlight-card:hover {
-  background-color: var(--bg-elev);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
-
-/* ── Range input — minimal cross-browser reset ─────────────── */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-}
-input[type="range"]::-webkit-slider-runnable-track {
-  height: 4px;
-  background: var(--border-strong);
-  border-radius: 2px;
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-top: -4px;
-  transition: transform 0.15s;
-}
-input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
-input[type="range"]::-moz-range-track {
-  height: 4px;
-  background: var(--border-strong);
-  border-radius: 2px;
-}
-input[type="range"]::-moz-range-thumb {
-  width: 12px; height: 12px;
-  border: none;
-  border-radius: 50%;
-  background: var(--accent);
 }

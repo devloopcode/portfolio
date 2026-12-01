@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Mohamed Idbenouakrim — Software Engineer",
+    name: "Mohamed Idbenouakrim — ML Engineer",
     short_name: "MID Portfolio",
     description:
       "Portfolio of Mohamed Idbenouakrim, a software engineer based in Casablanca.",

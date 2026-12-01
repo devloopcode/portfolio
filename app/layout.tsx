@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const SITE_URL = "https://portfolio-three-liard-sawz2jnsjs.vercel.app";
@@ -17,14 +24,16 @@ const SITE_URL = "https://portfolio-three-liard-sawz2jnsjs.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohamed Idbenouakrim — Software Engineer",
+    default: "Mohamed Idbenouakrim — ML Engineer",
     template: "%s | Mohamed Idbenouakrim",
   },
   description:
-    "Software engineer focused on backend development — scalable APIs, Node.js, Python, FastAPI, and full-stack React. Based in Casablanca.",
+    "Machine learning engineer with 4+ years of full stack experience — FastAPI, gRPC, React — shipping models all the way to production. Based in Casablanca.",
   keywords: [
+    "machine learning engineer",
+    "ML engineer",
+    "data science",
     "software engineer",
-    "backend developer",
     "Node.js",
     "Python",
     "FastAPI",
@@ -39,15 +48,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Mohamed Idbenouakrim",
-    title: "Mohamed Idbenouakrim — Software Engineer",
+    title: "Mohamed Idbenouakrim — ML Engineer",
     description:
-      "Software engineer focused on backend development — scalable APIs, Node.js, Python, FastAPI, and full-stack React. Based in Casablanca.",
+      "Machine learning engineer with 4+ years of full stack experience — FastAPI, gRPC, React — shipping models all the way to production. Based in Casablanca.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Idbenouakrim — Software Engineer",
+    title: "Mohamed Idbenouakrim — ML Engineer",
     description:
-      "Software engineer focused on backend development — scalable APIs, Node.js, Python, FastAPI, and full-stack React. Based in Casablanca.",
+      "Machine learning engineer with 4+ years of full stack experience — FastAPI, gRPC, React — shipping models all the way to production. Based in Casablanca.",
   },
   alternates: { canonical: SITE_URL },
   robots: {
@@ -63,9 +72,9 @@ const jsonLd = {
   name: "Mohamed Idbenouakrim",
   url: SITE_URL,
   email: "medidbenouakrim@gmail.com",
-  jobTitle: "Software Engineer",
+  jobTitle: "Machine Learning Engineer",
   description:
-    "Software engineer focused on backend development — scalable APIs, Node.js, Python, FastAPI, and full-stack React.",
+    "Machine learning engineer shipping models all the way to production.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Casablanca",
@@ -85,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -93,11 +102,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-full" suppressHydrationWarning>
         {/* Skip link — invisible until focused; lets keyboard users jump past nav */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-99999 focus:rounded-lg focus:bg-(--accent) focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-99999 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-950"
         >
           Skip to main content
         </a>
