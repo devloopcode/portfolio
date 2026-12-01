@@ -42,6 +42,20 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    tag: "NLP · Classification",
+    where: "Personal project",
+    title: "Fake news detection",
+    desc: "Text classifier trained on a balanced 20,000-article sample of the WELFake benchmark (72k news articles from Kaggle, McIntire, Reuters and BuzzFeed). Regex-cleans and merges each headline and body, then runs TF-IDF unigrams and bigrams (50k features) into logistic regression in a single scikit-learn pipeline, scored on a stratified 20% hold-out.",
+    result: "→ Balanced errors on unseen articles: 138 fake missed, 119 real flagged",
+    stack: "Python · scikit-learn · TF-IDF · pandas · Jupyter",
+    link: "https://github.com/devloopcode/fake_news_prediction",
+    metrics: [
+      { value: "93.5%", label: "Test accuracy" },
+      { value: "0.935", label: "F1 score" },
+      { value: "3,972", label: "Held-out articles" },
+    ],
+  },
+  {
     tag: "Microservices · gRPC",
     where: "TickTickTrader",
     title: "Streaming microservices with gRPC",
