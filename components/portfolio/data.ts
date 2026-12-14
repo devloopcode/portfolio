@@ -41,6 +41,8 @@ export const PROJECTS: Project[] = [
       { value: "0.840", label: "ROC-AUC" },
     ],
   },
+  // TODO: Remove this comment to show "Fake news detection" on the site.
+  /*
   {
     tag: "NLP · Classification",
     where: "Personal project",
@@ -55,6 +57,9 @@ export const PROJECTS: Project[] = [
       { value: "3,972", label: "Held-out articles" },
     ],
   },
+  */
+  // TODO: Remove this comment to show "90-day customer spend prediction" on the site.
+  /*
   {
     tag: "ML · Regression",
     where: "Personal project",
@@ -69,6 +74,9 @@ export const PROJECTS: Project[] = [
       { value: "3,367", label: "Customers modelled" },
     ],
   },
+  */
+  // TODO: Remove this comment to show "Household energy forecasting" on the site.
+  /*
   {
     tag: "ML · Time series",
     where: "Personal project",
@@ -83,6 +91,7 @@ export const PROJECTS: Project[] = [
       { value: "0.47", label: "Test R²" },
     ],
   },
+  */
   {
     tag: "Microservices · gRPC",
     where: "TickTickTrader",
