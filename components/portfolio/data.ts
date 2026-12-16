@@ -166,20 +166,49 @@ export const EDUCATION = [
     school: "OFPPT Agadir",
     desc: "Technician diploma in software development.",
   },
-  {
-    dates: "2012 — 2015",
-    title: "Licence in Chemistry",
-    school: "Ibn Zohr University, Agadir",
-    desc: "Bachelor-level degree in chemistry.",
-  },
 ];
 
 export const STACK = [
-  { group: "Data & ML", items: ["PyTorch", "scikit-learn", "pandas", "NLP", "Clustering"] },
-  { group: "Python", items: ["FastAPI", "Pydantic", "gRPC", "OpenAPI"] },
+  {
+    group: "Generative AI & LLMs",
+    items: [
+      "OpenAI API",
+      "Anthropic Claude API",
+      "Prompt engineering",
+      "RAG",
+      "Embeddings",
+      "Vector databases",
+      "AI agents",
+      "Model Context Protocol (MCP)",
+      "Hugging Face Transformers",
+    ],
+  },
+  {
+    group: "Machine learning",
+    items: [
+      "Supervised & unsupervised learning",
+      "Classification",
+      "Regression",
+      "Clustering",
+      "NLP",
+      "Feature engineering",
+      "Cross-validation",
+      "Hyperparameter tuning",
+      "PR-AUC · ROC-AUC · F1",
+    ],
+  },
+  { group: "Deep learning", items: ["PyTorch", "Neural networks", "Pretrained language models"] },
+  {
+    group: "Data analysis & statistics",
+    items: ["pandas", "NumPy", "SciPy", "Descriptive & inferential statistics", "Exploratory analysis (EDA)"],
+  },
+  {
+    group: "MLOps & deployment",
+    items: ["Flask", "FastAPI", "Pydantic", "gRPC", "OpenAPI", "Docker", "AWS", "Git"],
+  },
   { group: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB"] },
   {
-    group: "Web & cloud",
-    items: ["TypeScript", "React · Next.js", "Node.js · NestJS", "Angular", "Spring Boot", "Go", "AWS"],
+    group: "Languages & frameworks",
+    items: ["Python", "JavaScript · TypeScript", "Node.js · NestJS", "React · Next.js", "Angular", "Java · Spring Boot", "Go"],
   },
 ];

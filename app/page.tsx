@@ -210,7 +210,7 @@ export default function Home() {
                 key={s.group}
                 data-reveal
                 style={delay(i)}
-                className="card flex flex-col gap-4 rounded-2xl border border-line p-5 sm:gap-[18px] sm:p-7"
+                className="card flex flex-col gap-4 rounded-2xl border border-line p-5 sm:gap-[18px] sm:p-7 sm:first:col-span-2"
               >
                 <div className="font-display text-xl font-semibold">{s.group}</div>
                 <div className="flex flex-wrap gap-2">
