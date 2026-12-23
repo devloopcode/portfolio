@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@theme inline {
+/* Dark is the default theme; light overrides these below. */
+@theme {
   --color-bg: #0b0f14;
   --color-bg-2: #0e141b;
   --color-card: #11171f;
@@ -13,7 +14,38 @@
   --color-chip: #151d26;
   --color-chip-fg: #c5d0da;
   --color-accent: #7cf5c3;
+}
 
+:root {
+  --btn-line: #2a3440;
+  --card-hover-line: #2f4a44;
+  /* RGB triplets, also read by the NeuralNet canvas */
+  --accent-rgb: 124, 245, 195;
+  --edge-rgb: 154, 167, 180;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --color-bg: #f7f9fb;
+  --color-bg-2: #eef2f6;
+  --color-card: #ffffff;
+  --color-line: #dce3ea;
+  --color-line-2: #c9d3dc;
+  --color-fg: #0f1720;
+  --color-muted: #46535f;
+  --color-dim: #5a6773;
+  --color-faint: #74818d;
+  --color-chip: #e8edf2;
+  --color-chip-fg: #2c3843;
+  --color-accent: #08734f;
+  --btn-line: #b9c5cf;
+  --card-hover-line: #7dbda5;
+  --accent-rgb: 8, 115, 79;
+  --edge-rgb: 70, 90, 108;
+  color-scheme: light;
+}
+
+@theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -22,7 +54,6 @@
 html {
   scroll-behavior: smooth;
   background: var(--color-bg);
-  color-scheme: dark;
 }
 
 body {
@@ -87,7 +118,7 @@ body {
     opacity: 0.9;
   }
   .btn-outline {
-    border: 1px solid #2a3440;
+    border: 1px solid var(--btn-line);
   }
   .btn-outline:hover {
     border-color: var(--color-accent);
@@ -171,9 +202,9 @@ html {
 }
 @media (hover: hover) {
   .card:hover {
-    border-color: #2f4a44;
+    border-color: var(--card-hover-line);
     transform: translateY(-4px);
-    box-shadow: 0 18px 40px -24px rgba(124, 245, 195, 0.35);
+    box-shadow: 0 18px 40px -24px rgba(var(--accent-rgb), 0.35);
   }
 }
 
@@ -186,12 +217,280 @@ html {
   right: -160px;
   top: -200px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(124, 245, 195, 0.12), transparent 65%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent 65%);
   animation: drift 14s ease-in-out infinite alternate;
   pointer-events: none;
 }
 .contact-card > * {
   position: relative;
+}
+
+/* ── Stack network (see StackNetwork.tsx) ────────────────────── */
+.stack-net {
+  position: relative;
+}
+.stack-nodes,
+.stack-edges {
+  display: none;
+}
+.stack-tools {
+  display: grid;
+  gap: 28px;
+}
+.stack-group {
+  padding-left: 18px;
+  border-left: 2px solid var(--color-accent);
+}
+.stack-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stack-tool {
+  padding: 7px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 9999px;
+  background: var(--color-card);
+  color: var(--color-chip-fg);
+  font-size: 13px;
+}
+
+@media (min-width: 1024px) {
+  .stack-net {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 130px;
+    overflow: hidden;
+    padding: 44px 40px;
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 0 50%, rgba(var(--accent-rgb), 0.08), transparent 45%),
+      radial-gradient(circle, var(--color-line) 1px, transparent 1.5px) 0 0 / 26px 26px,
+      var(--color-bg-2);
+  }
+  .stack-edges {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .stack-edge,
+  .stack-pulse {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-linecap: round;
+  }
+  .stack-edge {
+    stroke-width: 1.2;
+    opacity: 0.4;
+    stroke-dasharray: 1;
+    animation: edge-draw 0.6s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--e) * 45ms) backwards;
+  }
+  .stack-pulse {
+    stroke-width: 2.4;
+    stroke-dasharray: 0.06 1.2;
+    stroke-dashoffset: 0.08;
+    animation: edge-pulse 1.8s ease-in-out calc(0.5s + var(--e) * 130ms) infinite;
+  }
+
+  .stack-nodes {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stack-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 20px;
+    border: 1px solid var(--color-line-2);
+    border-radius: 14px;
+    background: var(--color-card);
+    color: var(--color-muted);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* Output port the edges leave from */
+  .stack-node::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: calc(50% - 5px);
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--color-line-2);
+    border-radius: 9999px;
+    background: var(--color-bg-2);
+    transition: inherit;
+  }
+  .stack-node:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .stack-node[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    color: var(--color-fg);
+    box-shadow: 0 0 32px -8px rgba(var(--accent-rgb), 0.5);
+  }
+  .stack-node[aria-pressed="true"]::after {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.2);
+  }
+  .stack-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .stack-node[aria-pressed="true"] .stack-count {
+    color: var(--color-accent);
+  }
+
+  /* All tools flow together as one output layer */
+  .stack-tools {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    gap: 12px 10px;
+  }
+  .stack-group,
+  .stack-list {
+    display: contents;
+  }
+  .stack-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .stack-tool {
+    order: var(--spread);
+    color: var(--color-dim);
+    transition:
+      color 0.35s ease,
+      border-color 0.35s ease,
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  /* Tools light up as their edge arrives */
+  .stack-group[data-active="true"] .stack-tool {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 14%, var(--color-card));
+    color: var(--color-fg);
+    box-shadow: 0 0 22px -6px rgba(var(--accent-rgb), 0.55);
+    transition-delay: calc(0.35s + var(--e) * 45ms);
+  }
+}
+@keyframes edge-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes edge-pulse {
+  from {
+    stroke-dashoffset: 0.08;
+  }
+  to {
+    stroke-dashoffset: -1.05;
+  }
+}
+
+/* ── Theme toggle ────────────────────────────────────────────── */
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--btn-line);
+  border-radius: 8px;
+  color: var(--color-fg);
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.3s ease;
+}
+/* Shows the theme a click leads to: sun while dark, moon while light */
+.theme-toggle .icon-moon,
+[data-theme="light"] .theme-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(-120deg) scale(0.3);
+}
+[data-theme="light"] .theme-toggle .icon-moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* New theme spreads in a circle from the button (see ThemeToggle.tsx) */
+.theme-switching::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 0.75s cubic-bezier(0.65, 0, 0.25, 1) both;
+  mix-blend-mode: normal;
+}
+/* Swap colours at once inside the circle instead of fading behind it */
+.theme-switching body *:not(.theme-toggle svg) {
+  transition: none !important;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y));
+  }
 }
 
 @keyframes rise {

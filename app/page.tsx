@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import { EDUCATION, JOBS, LINKS, PROJECTS, STACK, STATS } from "@/components/portfolio/data";
 import NeuralNet from "@/components/portfolio/NeuralNet";
 import RevealOnScroll from "@/components/portfolio/RevealOnScroll";
+import StackNetwork from "@/components/portfolio/StackNetwork";
+import ThemeToggle from "@/components/portfolio/ThemeToggle";
 
 /** Stagger index for hero entrance / scroll reveals. */
 const delay = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -38,9 +40,12 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <a href="#contact" className="btn-primary text-sm">
-            Hire me
-          </a>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
+            <a href="#contact" className="btn-primary text-sm">
+              Hire me
+            </a>
+          </div>
         </nav>
       </header>
 
@@ -204,25 +209,7 @@ export default function Home() {
             <SectionLabel index="03" label="Stack" />
             <h2 className="section-title">Tools I work with</h2>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-            {STACK.map((s, i) => (
-              <div
-                key={s.group}
-                data-reveal
-                style={delay(i)}
-                className="card flex flex-col gap-4 rounded-2xl border border-line p-5 sm:gap-[18px] sm:p-7 sm:first:col-span-2"
-              >
-                <div className="font-display text-xl font-semibold">{s.group}</div>
-                <div className="flex flex-wrap gap-2">
-                  {s.items.map((t) => (
-                    <span key={t} className="rounded-md bg-chip px-[11px] py-[7px] text-[13px] text-chip-fg">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <StackNetwork groups={STACK} />
         </section>
 
         <section id="contact" className="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 sm:py-[120px]">

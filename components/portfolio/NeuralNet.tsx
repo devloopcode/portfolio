@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 
 const LAYERS = [4, 7, 7, 5, 2];
-const ACCENT = "124, 245, 195"; // #7CF5C3
-const EDGE = "154, 167, 180"; // #9AA7B4
 
 type Node = { x: number; y: number; layer: number; phase: number; glow: number };
 type Pulse = { from: number; to: number; t: number; speed: number };
@@ -27,6 +25,17 @@ export default function NeuralNet({ className = "" }: { className?: string }) {
     let raf = 0;
     let visible = true;
     let last = performance.now();
+
+    // Theme colours live in globals.css
+    let accent = "";
+    let edge = "";
+    let nodeFill = "";
+    const readColors = () => {
+      const css = getComputedStyle(document.documentElement);
+      accent = css.getPropertyValue("--accent-rgb").trim();
+      edge = css.getPropertyValue("--edge-rgb").trim();
+      nodeFill = css.getPropertyValue("--color-bg").trim();
+    };
 
     const build = () => {
       const rect = canvas.getBoundingClientRect();
@@ -74,7 +83,7 @@ export default function NeuralNet({ className = "" }: { className?: string }) {
 
       // Edges
       ctx.lineWidth = 1;
-      ctx.strokeStyle = `rgba(${EDGE}, 0.09)`;
+      ctx.strokeStyle = `rgba(${edge}, 0.09)`;
       ctx.beginPath();
       for (let l = 0; l < LAYERS.length - 1; l++) {
         for (const a of layerNodes(l)) {
@@ -97,8 +106,8 @@ export default function NeuralNet({ className = "" }: { className?: string }) {
           a.x + (b.x - a.x) * t0, a.y + (b.y - a.y) * t0,
           a.x + (b.x - a.x) * p.t, a.y + (b.y - a.y) * p.t,
         );
-        grad.addColorStop(0, `rgba(${ACCENT}, 0)`);
-        grad.addColorStop(1, `rgba(${ACCENT}, 0.85)`);
+        grad.addColorStop(0, `rgba(${accent}, 0)`);
+        grad.addColorStop(1, `rgba(${accent}, 0.85)`);
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -106,7 +115,7 @@ export default function NeuralNet({ className = "" }: { className?: string }) {
         ctx.lineTo(a.x + (b.x - a.x) * p.t, a.y + (b.y - a.y) * p.t);
         ctx.stroke();
 
-        ctx.fillStyle = `rgba(${ACCENT}, 1)`;
+        ctx.fillStyle = `rgba(${accent}, 1)`;
         ctx.beginPath();
         ctx.arc(a.x + (b.x - a.x) * p.t, a.y + (b.y - a.y) * p.t, 2.2, 0, Math.PI * 2);
         ctx.fill();
@@ -116,13 +125,13 @@ export default function NeuralNet({ className = "" }: { className?: string }) {
       for (const n of nodes) {
         const { x, y } = pos(n, time);
         if (n.glow > 0.01) {
-          ctx.fillStyle = `rgba(${ACCENT}, ${0.18 * n.glow})`;
+          ctx.fillStyle = `rgba(${accent}, ${0.18 * n.glow})`;
           ctx.beginPath();
           ctx.arc(x, y, 6 + 10 * n.glow, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = "#0B0F14";
-        ctx.strokeStyle = n.glow > 0.05 ? `rgba(${ACCENT}, ${0.5 + 0.5 * n.glow})` : `rgba(${EDGE}, 0.35)`;
+        ctx.fillStyle = nodeFill;
+        ctx.strokeStyle = n.glow > 0.05 ? `rgba(${accent}, ${0.5 + 0.5 * n.glow})` : `rgba(${edge}, 0.35)`;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(x, y, 5, 0, Math.PI * 2);
@@ -156,9 +165,16 @@ export default function NeuralNet({ className = "" }: { className?: string }) {
       raf = requestAnimationFrame(step);
     };
 
+    readColors();
     build();
     if (reduced) draw(0);
     else start();
+
+    const themeObserver = new MutationObserver(() => {
+      readColors();
+      if (reduced) draw(0);
+    });
+    themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme"] });
 
     const ro = new ResizeObserver(() => {
       build();
@@ -180,6 +196,7 @@ export default function NeuralNet({ className = "" }: { className?: string }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      themeObserver.disconnect();
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
