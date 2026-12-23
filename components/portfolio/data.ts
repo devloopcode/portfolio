@@ -41,6 +41,20 @@ export const PROJECTS: Project[] = [
       { value: "0.840", label: "ROC-AUC" },
     ],
   },
+  {
+    tag: "NLP · Classification",
+    where: "Academic project (PFA)",
+    title: "Fake news detector",
+    desc: "End-to-end NLP pipeline on WELFake (72k news articles). A leakage audit showed that source and format shortcuts alone could label 74% of articles, so I stripped them, removed near-duplicates, and split the data by duplicate group. Compared logistic regression, linear SVM and naive Bayes on word and character TF-IDF, then scored the chosen SVM once on two test sets: familiar outlets and outlets it had never seen. It learns style and source patterns; it does not check facts.",
+    result: "→ 0.954 macro-F1 on 9,171 held-out articles, vs 0.927 for the baseline",
+    stack: "Python · scikit-learn · TF-IDF · NLTK · pandas · pytest",
+    link: "https://github.com/devloopcode/fake_news_detector",
+    metrics: [
+      { value: "0.954", label: "Macro-F1 (test)" },
+      { value: "0.991", label: "ROC-AUC (test)" },
+      { value: "0.828", label: "Macro-F1, unseen outlets" },
+    ],
+  },
   // TODO: Remove this comment to show "Fake news detection" on the site.
   /*
   {
